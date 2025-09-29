@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Instagram-подобная сетка</title>
+<style>
+  body { margin:0; font-family: sans-serif; }
+  #insta-widget {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    width: 100%;
+  }
+  .card img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+  .caption { font-size: 12px; margin-top: 2px; text-align: center; }
+  .date { font-size: 10px; color: gray; text-align: center; }
+</style>
+</head>
+<body>
+
+<div id="insta-widget"></div>
+
+<script>
+fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vTsFtHlA0i4LH5GFtqxal4QGaBW8kJ0eOnF-NFJmVFRezjznYgtVqVq_W0Hp7zqerOoNMNB66K_ClJG/pub?gid=0&single=true&output=csv')
+.then(response => response.text())
+.then(data => {
+    const rows = data.split('\n').slice(1,13); // берём первые 12 постов
+    const container = document.getElementById('insta-widget');
+    rows.forEach(row => {
+        const cols = row.split(',');
+        const title = cols[0];
+        const img = cols[1];
+        const caption = cols[2];
+        const date = cols[3];
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <img src="${img}" alt="${title}" />
+            <div class="caption">${caption}</div>
+            <div class="date">${date}</div>
+        `;
+        container.appendChild(card);
+    });
+});
+</script>
+
+</body>
+</html>
